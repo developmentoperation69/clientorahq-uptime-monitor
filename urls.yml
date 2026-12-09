@@ -1,0 +1,85 @@
+urls:
+  - name: ClientoraHQ Main Website
+    url: https://clientorahq.com
+
+  - name: ClientoraHQ Platform
+    url: https://platform.clientorahq.com
+
+  - name: ClientoraHQ One
+    url: https://one.clientorahq.com
+
+  - name: ClientoraHQ Tools
+    url: https://tools.clientorahq.com
+
+  - name: ClientoraHQ Portfolio
+    url: https://clientorahq-portfolio.vercel.app
+
+  # Live demo websites
+  - name: Restaurants Demo
+    url: https://clientorahq-demos.vercel.app/restaurants/
+
+  - name: Fast Food Demo
+    url: https://clientorahq-demos.vercel.app/fast-food/
+
+  - name: Cafes and Bakeries Demo
+    url: https://clientorahq-demos.vercel.app/cafes-bakeries/
+
+  - name: Pizza Shop Demo
+    url: https://nfc-night-food-club.vercel.app/
+
+  - name: BBQ Demo
+    url: https://al-arif-foods-demo.vercel.app/
+
+  - name: Salon Demo
+    url: https://clientorahq-demos.vercel.app/hair-beauty-salons/
+
+  - name: Dentist Demo
+    url: https://clientorahq-demos.vercel.app/dentists-clinics/
+
+  - name: Clinics Demo
+    url: https://clientorahq-demos.vercel.app/medical-clinics/
+
+  - name: Pharmacy Demo
+    url: https://clientorahq-demos.vercel.app/pharmacy-optician/
+
+  - name: Gym Demo
+    url: https://star-anonymus.github.io/chq-niche-sites/ahsan-ali/gyms-fitness/
+
+  - name: Clothing Demo
+    url: https://clientorahq-demos.vercel.app/clothing-tailors/
+
+  - name: Electronics Demo
+    url: https://clientorahq-demos.vercel.app/electronics-mobile/
+
+  - name: Grocery Demo
+    url: https://clientorahq-demos.vercel.app/grocery-supermarket/
+
+  - name: Jewellery and Gifts Demo
+    url: https://clientorahq-demos.vercel.app/retail-shops/
+
+  - name: Furniture Demo
+    url: https://clientorahq-demos.vercel.app/furniture-home/
+
+  - name: Real Estate Demo
+    url: https://clientorahq-demos.vercel.app/real-estate/
+
+  - name: Car Repair Demo
+    url: https://clientorahq-demos.vercel.app/car-repair/
+
+  - name: Car Dealers Demo
+    url: https://clientorahq-demos.vercel.app/car-dealers-parts/
+
+  - name: Schools Demo
+    url: https://clientorahq-demos.vercel.app/schools-academies/
+
+  - name: Hotels and Travel Demo
+    url: https://clientorahq-demos.vercel.app/hotels-venues-travel/
+
+  - name: Local Services Demo
+    url: https://clientorahq-demos.vercel.app/local-services/
+
+  - name: Photography Demo
+    url: https://star-anonymus.github.io/chq-niche-sites/ahsan-ali/photographers/
+
+  - name: Laundry Demo
+    url: https://star-anonymus.github.io/chq-niche-sites/ahsan-ali/laundry-dry-cleaning/
