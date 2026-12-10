@@ -1,0 +1,25 @@
+{
+  "name": "clientorahq-uptime-monitor",
+  "version": "1.0.0",
+  "description": "A lightweight uptime and demo-link monitoring system for ClientoraHQ public websites.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "check": "node src/check.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/developmentoperation69/clientorahq-uptime-monitor.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/developmentoperation69/clientorahq-uptime-monitor/issues"
+  },
+  "homepage": "https://github.com/developmentoperation69/clientorahq-uptime-monitor#readme",
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "type": "module"
+}
