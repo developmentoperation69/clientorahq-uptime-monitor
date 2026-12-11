@@ -15,10 +15,16 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+  issues: write
+
+concurrency:
+  group: uptime-monitor
+  cancel-in-progress: false
 
 jobs:
   test:
+    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
     name: Unit Tests and Monitoring
     runs-on: ubuntu-latest
 
@@ -38,9 +44,22 @@ jobs:
       - name: Run unit tests
         run: npm test
 
-      - name: Run scheduled monitoring
+      - name: Run monitoring with GitHub alerts
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: npm run check
+        run: node src/monitor-with-alerts.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Save monitoring state
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/monitor-state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update uptime monitor state [skip ci]"
+            git push
+          fi
 
       - name: Upload JSON monitoring results
         if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
