@@ -1,1 +1,118 @@
-{}
+{
+  "https://clientorahq.com": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://platform.clientorahq.com": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://one.clientorahq.com": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://tools.clientorahq.com": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://clientorahq-portfolio.vercel.app": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://clientorahq-demos.vercel.app/restaurants/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://clientorahq-demos.vercel.app/fast-food/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://clientorahq-demos.vercel.app/cafes-bakeries/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://nfc-night-food-club.vercel.app/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://al-arif-foods-demo.vercel.app/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://clientorahq-demos.vercel.app/hair-beauty-salons/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://clientorahq-demos.vercel.app/dentists-clinics/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://clientorahq-demos.vercel.app/medical-clinics/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://clientorahq-demos.vercel.app/pharmacy-optician/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://star-anonymus.github.io/chq-niche-sites/ahsan-ali/gyms-fitness/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://clientorahq-demos.vercel.app/clothing-tailors/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://clientorahq-demos.vercel.app/electronics-mobile/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://clientorahq-demos.vercel.app/grocery-supermarket/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://clientorahq-demos.vercel.app/retail-shops/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://clientorahq-demos.vercel.app/furniture-home/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://clientorahq-demos.vercel.app/real-estate/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://clientorahq-demos.vercel.app/car-repair/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://clientorahq-demos.vercel.app/car-dealers-parts/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://clientorahq-demos.vercel.app/schools-academies/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://clientorahq-demos.vercel.app/hotels-venues-travel/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://clientorahq-demos.vercel.app/local-services/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://star-anonymus.github.io/chq-niche-sites/ahsan-ali/photographers/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://star-anonymus.github.io/chq-niche-sites/ahsan-ali/laundry-dry-cleaning/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  },
+  "https://developmentoperation69.github.io/uptime-alert-test/": {
+    "consecutiveFailures": 0,
+    "issueNumber": null
+  }
+}
