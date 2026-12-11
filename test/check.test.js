@@ -106,7 +106,7 @@ test('slow endpoint times out', async () => {
 test('loads all monitoring targets from urls.yml', async () => {
   const targets = await loadTargets();
 
-  assert.equal(targets.length, 28);
+  assert.equal(targets.length, 29);
 });
 
 test('monitor saves results as JSON', async () => {
