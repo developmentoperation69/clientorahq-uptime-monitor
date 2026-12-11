@@ -112,7 +112,7 @@
     "issueNumber": null
   },
   "https://developmentoperation69.github.io/uptime-alert-test/": {
-    "consecutiveFailures": 1,
-    "issueNumber": null
+    "consecutiveFailures": 2,
+    "issueNumber": 1
   }
 }
