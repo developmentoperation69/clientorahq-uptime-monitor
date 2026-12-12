@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-12-12T15:26:41.406Z",
+  "overallStatus": "operational",
+  "total": 5,
+  "passed": 5,
+  "failed": 0,
+  "skipped": 0,
+  "duration": 9478.218,
+  "tests": [
+    {
+      "name": "Restaurants Demo loads successfully",
+      "status": "passed",
+      "url": "https://clientorahq-demos.vercel.app/restaurants/"
+    },
+    {
+      "name": "Fast Food Demo loads successfully",
+      "status": "passed",
+      "url": "https://clientorahq-demos.vercel.app/fast-food/"
+    },
+    {
+      "name": "Cafes and Bakeries Demo loads successfully",
+      "status": "passed",
+      "url": "https://clientorahq-demos.vercel.app/cafes-bakeries/"
+    },
+    {
+      "name": "Pizza Shop Demo loads successfully",
+      "status": "passed",
+      "url": "https://nfc-night-food-club.vercel.app/"
+    },
+    {
+      "name": "BBQ Demo loads successfully",
+      "status": "passed",
+      "url": "https://al-arif-foods-demo.vercel.app/"
+    }
+  ]
+}

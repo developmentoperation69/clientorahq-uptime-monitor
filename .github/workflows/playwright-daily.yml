@@ -8,16 +8,22 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 concurrency:
-  group: playwright-daily
+  group: github-pages
   cancel-in-progress: false
 
 jobs:
   demo-check:
-    name: Browser Demo Tests
+    name: Browser Tests and Status Dashboard
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout repository
@@ -36,7 +42,13 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run daily demo tests
+        id: playwright
+        continue-on-error: true
         run: npm run test:e2e
+
+      - name: Generate dashboard status
+        if: always()
+        run: node scripts/generate-status.js
 
       - name: Upload Playwright HTML report
         if: always()
@@ -46,3 +58,21 @@ jobs:
           path: playwright-report/
           if-no-files-found: warn
           retention-days: 30
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload dashboard
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/
+
+      - name: Deploy dashboard
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Mark workflow failed if demo tests failed
+        if: steps.playwright.outcome == 'failure'
+        run: |
+          echo "One or more demo checks failed."
+          exit 1

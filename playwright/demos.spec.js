@@ -24,7 +24,12 @@ const demos = [
 ];
 
 for (const demo of demos) {
-  test(`${demo.name} loads successfully`, async ({ page }) => {
+  test(`${demo.name} loads successfully`, async ({ page }, testInfo) => {
+    testInfo.annotations.push({
+      type: 'url',
+      description: demo.url
+    });
+
     const response = await page.goto(demo.url, {
       waitUntil: 'domcontentloaded',
       timeout: 30000
