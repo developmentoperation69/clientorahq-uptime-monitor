@@ -1,14 +1,14 @@
 # ClientoraHQ Uptime Monitor
 
-A lightweight uptime and demo-link monitoring system for ClientoraHQ public websites.
+Automated uptime monitoring and demo website health-checking system for ClientoraHQ.
 
 ## Monitored Websites
 
-The monitor checks 28 public URLs listed in `urls.yml`:
+The monitor checks 29 public URLs listed in `urls.yml`:
 - 5 main ClientoraHQ websites
-- 23 live demo websites
+- 24 live demo websites
 
-## Planned Features
+## Features
 
 - HTTP status monitoring
 - Redirect destination tracking
@@ -30,4 +30,23 @@ The monitor checks 28 public URLs listed in `urls.yml`:
 
 ## Project Status
 
-Day 1 setup: URL inventory and repository initialization.
+Core monitoring, GitHub Issue alert automation, daily Playwright checks, and the GitHub Pages status dashboard are implemented.
+
+## Features
+
+- GitHub Actions uptime monitoring every 6 hours
+- GitHub Issue alerts after 2 consecutive failures
+- Duplicate alert prevention and automatic recovery closure
+- Automated unit tests and daily Playwright checks
+- HTML and JSON test reports
+- GitHub Pages status dashboard
+
+## Status Dashboard
+
+https://developmentoperation69.github.io/clientorahq-uptime-monitor/
+
+## Alert Testing
+
+See [ALERT-TEST.md](ALERT-TEST.md) for alert rules and test scenarios.
+
+Run tests with `npm test` or `npx playwright test`.
