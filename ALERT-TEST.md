@@ -33,7 +33,7 @@ Verify failure alerts, duplicate prevention, and automatic recovery using a cont
 - Recovery: https://github.com/developmentoperation69/clientorahq-uptime-monitor/actions/runs/49850210883
 - Issue #2: https://github.com/developmentoperation69/clientorahq-uptime-monitor/issues/2
 
-- Third failure (no duplicate): https://github.com/developmentoperation69/clientorahq-uptime-monitor/actions/runs/49849323252
+
 
 ## Automated Tests
 Run `npm test` to verify alert thresholds, duplicate prevention, and recovery.
