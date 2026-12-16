@@ -8,9 +8,11 @@ import path from 'node:path';
 
 let server;
 let baseUrl;
+let receivedUserAgent;
 
 before(async () => {
   server = http.createServer((req, res) => {
+      receivedUserAgent = req.headers['user-agent'];
     if (req.url === '/healthy') {
       res.writeHead(200);
       res.end('OK');
@@ -132,6 +134,50 @@ test('monitor saves results as JSON', async () => {
     );
 
     assert.equal(saved.results[0].success, true);
+  } finally {
+    await fs.rm(outputDir, { recursive: true, force: true });
+  }
+});
+
+test('monitor sends the required User-Agent header', async () => {
+  receivedUserAgent = null;
+
+  const result = await checkUrl(
+    { name: 'User-Agent Test', url: `${baseUrl}/healthy` },
+    { retries: 0 }
+  );
+
+  assert.equal(result.success, true);
+  assert.equal(
+    receivedUserAgent,
+    'ClientoraHQ-Uptime-Monitor'
+  );
+});
+
+test('monitor saves SSL certificate warnings in JSON report', async () => {
+  const outputDir = await fs.mkdtemp(
+    path.join(os.tmpdir(), 'uptime-ssl-')
+  );
+
+  try {
+    const report = await runMonitor({
+      targets: [
+        { name: 'SSL Test', url: 'https://example.com' }
+      ],
+      outputDir,
+      retries: 0,
+      checkCertificate: async hostname => ({
+        hostname,
+        expiryDate: 'Jan 01 00:00:00 2027 GMT',
+        daysRemaining: 10,
+        warning: true
+      })
+    });
+
+    assert.equal(report.certificates.length, 1);
+    assert.equal(report.certificateWarnings, 1);
+    assert.equal(report.certificates[0].warning, true);
+    assert.equal(report.certificates[0].daysRemaining, 10);
   } finally {
     await fs.rm(outputDir, { recursive: true, force: true });
   }
