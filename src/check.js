@@ -1,8 +1,8 @@
-
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
+import { checkCertificate } from './ssl.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -45,7 +45,10 @@ export async function checkUrl(target, options = {}) {
       const response = await fetchImpl(target.url, {
         method: 'GET',
         redirect: 'follow',
-        signal: controller.signal
+        signal: controller.signal,
+        headers: {
+          'User-Agent': 'ClientoraHQ-Uptime-Monitor'
+        }
       });
 
       lastResult = {
@@ -83,8 +86,41 @@ export async function runMonitor(options = {}) {
   const targets = options.targets || await loadTargets();
   const results = [];
 
+  // Check website availability
   for (const target of targets) {
     results.push(await checkUrl(target, options));
+  }
+
+  // Collect unique HTTPS hostnames
+  const hostnames = [
+    ...new Set(
+      targets
+        .filter(target => new URL(target.url).protocol === 'https:')
+        .map(target => new URL(target.url).hostname)
+    )
+  ];
+
+  // Check SSL certificates
+  const certificates = [];
+  const certificateChecker = options.checkCertificate || checkCertificate;
+
+  for (const hostname of hostnames) {
+    try {
+      const certificate = await certificateChecker(hostname);
+
+      certificates.push({
+        ...certificate,
+        error: null
+      });
+    } catch (error) {
+      certificates.push({
+        hostname,
+        expiryDate: null,
+        daysRemaining: null,
+        warning: true,
+        error: error.message
+      });
+    }
   }
 
   const checkedAt = new Date().toISOString();
@@ -94,10 +130,14 @@ export async function runMonitor(options = {}) {
     total: results.length,
     successful: results.filter(result => result.success).length,
     failed: results.filter(result => !result.success).length,
+    certificates,
+    certificateWarnings: certificates.filter(cert => cert.warning).length,
     results
   };
 
+  // Save monitoring report
   const outputDir = options.outputDir || path.join(ROOT, 'results');
+
   await fs.mkdir(outputDir, { recursive: true });
 
   await fs.writeFile(
@@ -122,8 +162,20 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.log(`Monitoring completed: ${report.total} websites`);
     console.log(`Successful: ${report.successful}`);
     console.log(`Failed: ${report.failed}`);
+    console.log(`SSL certificates checked: ${report.certificates.length}`);
+
+    console.log(`SSL warnings: ${report.certificateWarnings}`);
+
+    for (const certificate of report.certificates) {
+      if (certificate.warning) {
+        console.warn(
+          `SSL WARNING: ${certificate.hostname} - ${certificate.error || `${certificate.daysRemaining} days remaining`}`
+        );
+      }
+    }
+
     console.log('Results saved in results/');
-    
+
     if (report.failed > 0) {
       process.exitCode = 1;
     }
