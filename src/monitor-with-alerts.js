@@ -1,10 +1,10 @@
-
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { runMonitor } from './check.js';
 import { evaluateAlerts } from './alerts.js';
+import { processAlertActions } from './github-alerts.js';
 
 const ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -81,53 +81,14 @@ async function main() {
 
   const [owner, repo] = repository.split('/');
 
-  for (const action of actions) {
-    if (action.type === 'open') {
-      const issue = await githubRequest(
-        `/repos/${owner}/${repo}/issues`,
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            title: `Website Down: ${action.name}`,
-            body: [
-              `## Website Monitoring Alert`,
-              '',
-              `**Website:** ${action.name}`,
-              `**URL:** ${action.url}`,
-              `**Status Code:** ${action.statusCode ?? 'Unavailable'}`,
-              `**Error:** ${action.error ?? 'Unknown error'}`,
-              '',
-              'The website has failed two or more consecutive monitoring checks.',
-              '',
-              'This issue will be closed automatically when the website recovers.'
-            ].join('\n')
-          })
-        }
-      );
-
-      nextState[action.url].issueNumber = issue.number;
-
-      await saveState(nextState);
-
-      console.log(`Created GitHub issue #${issue.number}: ${action.name}`);
-    }
-
-    if (action.type === 'close') {
-      await githubRequest(
-        `/repos/${owner}/${repo}/issues/${action.issueNumber}`,
-        {
-          method: 'PATCH',
-          body: JSON.stringify({ state: 'closed' })
-        }
-      );
-
-      nextState[action.url].issueNumber = null;
-
-      await saveState(nextState);
-
-      console.log(`Closed GitHub issue #${action.issueNumber}: ${action.name}`);
-    }
-  }
+  await processAlertActions({
+    actions,
+    nextState,
+    saveState,
+    githubRequest,
+    owner,
+    repo
+  });
 
   await saveState(nextState);
 
