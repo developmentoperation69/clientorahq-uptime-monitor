@@ -1,65 +1,168 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1020">
-  <title>ClientoraHQ | Demo Status</title>
+  <title>ClientoraHQ | Monitoring Dashboard</title>
+
   <style>
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       background: #0b1020;
       color: #e8edf8;
       font-family: Inter, system-ui, sans-serif;
     }
-    main { max-width: 1000px; margin: auto; padding: 48px 22px; }
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 48px 22px;
+    }
+
     header { margin-bottom: 30px; }
-    .eyebrow { color: #8b9bb8; font-size: 12px; letter-spacing: 2px; }
-    h1 { margin: 10px 0; font-size: clamp(28px, 5vw, 42px); }
+
+    .eyebrow {
+      color: #8b9bb8;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      margin: 10px 0;
+      font-size: clamp(28px, 5vw, 42px);
+    }
+
     .subtitle { color: #9ba9c2; }
+
     .overview {
-      background: #141d32; border: 1px solid #26334e;
-      border-radius: 16px; padding: 25px; margin: 28px 0;
+      background: #141d32;
+      border: 1px solid #26334e;
+      border-radius: 16px;
+      padding: 25px;
+      margin: 28px 0;
     }
-    .status { font-size: 25px; font-weight: 700; margin: 12px 0; }
+
+    .status {
+      font-size: 25px;
+      font-weight: 700;
+      margin: 12px 0;
+    }
+
     .dot {
-      display: inline-block; width: 10px; height: 10px;
-      border-radius: 50%; margin-right: 9px; background: #8792a8;
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 9px;
+      background: #8792a8;
     }
+
     .operational { color: #39d98a; }
     .operational .dot { background: #39d98a; }
+
     .degraded, .failed { color: #ff7272; }
     .degraded .dot, .failed .dot { background: #ff7272; }
+
     .unknown { color: #f5c66b; }
     .unknown .dot { background: #f5c66b; }
+
     .stats {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 14px; margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 22px;
     }
+
     .stat {
-      background: #0e1729; border-radius: 12px;
-      padding: 16px; border: 1px solid #26334e;
+      background: #0e1729;
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid #26334e;
     }
-    .stat strong { display: block; font-size: 25px; }
-    .stat span { color: #91a0ba; font-size: 13px; }
-    h2 { margin-top: 38px; font-size: 20px; }
-    .checks { display: grid; gap: 12px; }
+
+    .stat strong {
+      display: block;
+      font-size: 25px;
+    }
+
+    .stat span {
+      color: #91a0ba;
+      font-size: 13px;
+    }
+
+    h2 {
+      margin-top: 38px;
+      font-size: 20px;
+    }
+
+    h3 {
+      margin-top: 30px;
+      font-size: 17px;
+    }
+
+    .checks {
+      display: grid;
+      gap: 12px;
+    }
+
     .check {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 15px; background: #141d32; border: 1px solid #26334e;
-      border-radius: 12px; padding: 17px 19px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      background: #141d32;
+      border: 1px solid #26334e;
+      border-radius: 12px;
+      padding: 17px 19px;
     }
-    .check small { display: block; color: #91a0ba; margin-top: 5px; }
+
+    .check small {
+      display: block;
+      color: #91a0ba;
+      margin-top: 5px;
+      overflow-wrap: anywhere;
+    }
+
     .pill {
-      font-size: 12px; font-weight: 700; padding: 6px 10px;
-      border-radius: 20px; background: #25334a; white-space: nowrap;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 20px;
+      background: #25334a;
+      white-space: nowrap;
     }
-    .pill.passed { color: #39d98a; background: #123c32; }
-    .pill.failed { color: #ff7272; background: #431f2b; }
-    .pill.skipped { color: #f5c66b; background: #42351e; }
-    footer { color: #7787a4; font-size: 13px; margin-top: 35px; }
+
+    .pill.passed,
+    .pill.operational {
+      color: #39d98a;
+      background: #123c32;
+    }
+
+    .pill.failed,
+    .pill.degraded,
+    .pill.warning {
+      color: #ff7272;
+      background: #431f2b;
+    }
+
+    .pill.skipped,
+    .pill.unknown {
+      color: #f5c66b;
+      background: #42351e;
+    }
+
+    footer {
+      color: #7787a4;
+      font-size: 13px;
+      margin-top: 35px;
+    }
+
     a { color: #8bb8ff; }
+
     @media (max-width: 600px) {
       main { padding: 30px 15px; }
       .stats { grid-template-columns: 1fr; }
@@ -67,92 +170,298 @@
     }
   </style>
 </head>
+
 <body>
 <main>
+
   <header>
     <div class="eyebrow">CLIENTORAHQ • DEVOPS MONITORING</div>
-    <h1>Demo Status Dashboard</h1>
-    <div class="subtitle">Automated daily browser checks powered by Playwright.</div>
+    <h1>Monitoring Dashboard</h1>
+    <div class="subtitle">
+      Automated browser checks, uptime monitoring and SSL certificate tracking.
+    </div>
   </header>
 
   <section class="overview">
     <div class="eyebrow">CURRENT SYSTEM STATUS</div>
-    <div id="overall" class="status unknown"><span class="dot"></span>Loading status...</div>
-    <div id="updated" class="subtitle">Waiting for latest monitoring result</div>
+
+    <div id="overall" class="status unknown">
+      <span class="dot"></span>Loading status...
+    </div>
+
+    <div id="updated" class="subtitle">
+      Waiting for latest monitoring result
+    </div>
+
     <div class="stats">
-      <div class="stat"><strong id="total">—</strong><span>Total checks</span></div>
-      <div class="stat"><strong id="passed">—</strong><span>Passed</span></div>
-      <div class="stat"><strong id="failedCount">—</strong><span>Failed</span></div>
+      <div class="stat">
+        <strong id="total">—</strong>
+        <span>Total browser checks</span>
+      </div>
+
+      <div class="stat">
+        <strong id="passed">—</strong>
+        <span>Passed</span>
+      </div>
+
+      <div class="stat">
+        <strong id="failedCount">—</strong>
+        <span>Failed</span>
+      </div>
     </div>
   </section>
 
-  <h2>Website checks</h2>
+  <h2>Website Browser Checks</h2>
+
   <section id="checks" class="checks">
     <div class="check">Loading website results...</div>
   </section>
 
+  <h2>Uptime Monitoring</h2>
+
+  <section class="overview">
+    <div class="eyebrow">LAST 7 DAYS</div>
+
+    <div id="uptimeOverview" class="subtitle">
+      Loading uptime data...
+    </div>
+
+    <div id="uptimeChecks" class="checks"></div>
+
+    <h3>SSL Certificate Status</h3>
+
+    <div id="uptimeCertificates" class="checks">
+      <div class="check">Loading certificate information...</div>
+    </div>
+  </section>
+
   <footer>
     Automated monitoring • Playwright + GitHub Actions
-    <br><span id="duration"></span>
+    <br>
+    <span id="duration"></span>
   </footer>
+
 </main>
 
 <script>
   async function loadStatus() {
     const overall = document.getElementById('overall');
+    const container = document.getElementById('checks');
+
     try {
       const response = await fetch('./status.json?t=' + Date.now());
-      if (!response.ok) throw new Error('Status data is not available');
+
+      if (!response.ok) {
+        throw new Error('Status data is not available');
+      }
+
       const data = await response.json();
 
       const state = data.overallStatus || 'unknown';
+
       overall.className = 'status ' + state;
-      overall.innerHTML = '<span class="dot"></span>' +
-        (state === 'operational' ? 'All Systems Operational' :
-         state === 'degraded' ? 'Issues Detected' : 'Status Unknown');
+
+      overall.innerHTML =
+        '<span class="dot"></span>' +
+        (state === 'operational'
+          ? 'All Systems Operational'
+          : state === 'degraded'
+            ? 'Issues Detected'
+            : 'Status Unknown');
 
       document.getElementById('updated').textContent =
-        'Last checked: ' + (data.generatedAt ?
-          new Date(data.generatedAt).toLocaleString() : 'Not available');
+        'Last checked: ' +
+        (data.generatedAt
+          ? new Date(data.generatedAt).toLocaleString()
+          : 'Not available');
 
       document.getElementById('total').textContent = data.total ?? 0;
       document.getElementById('passed').textContent = data.passed ?? 0;
       document.getElementById('failedCount').textContent = data.failed ?? 0;
-      document.getElementById('duration').textContent =
-        data.duration ? 'Test duration: ' + (data.duration / 1000).toFixed(1) + ' seconds' : '';
 
-      const container = document.getElementById('checks');
+      document.getElementById('duration').textContent =
+        data.duration
+          ? 'Test duration: ' + (data.duration / 1000).toFixed(1) + ' seconds'
+          : '';
+
       container.replaceChildren();
 
       if (!data.tests || data.tests.length === 0) {
-        container.textContent = 'No individual test results are available yet.';
+        container.textContent =
+          'No individual test results are available yet.';
       } else {
         data.tests.forEach(test => {
           const card = document.createElement('article');
           card.className = 'check';
 
           const info = document.createElement('div');
+
           const name = document.createElement('strong');
           name.textContent = test.name;
+
           const detail = document.createElement('small');
           detail.textContent = test.url || 'Browser availability check';
+
           info.append(name, detail);
 
           const badge = document.createElement('span');
           badge.className = 'pill ' + test.status;
-          badge.textContent = test.status.toUpperCase();
+          badge.textContent = (test.status || 'unknown').toUpperCase();
 
           card.append(info, badge);
           container.append(card);
         });
       }
+
     } catch (error) {
       overall.className = 'status unknown';
-      overall.innerHTML = '<span class="dot"></span>Status unavailable';
-      document.getElementById('checks').textContent = error.message;
+      overall.innerHTML =
+        '<span class="dot"></span>Status unavailable';
+
+      container.textContent = error.message;
     }
   }
+
+  async function loadUptimeStatus() {
+    const overview = document.getElementById('uptimeOverview');
+    const container = document.getElementById('uptimeChecks');
+    const certificateContainer =
+      document.getElementById('uptimeCertificates');
+
+    try {
+      const response = await fetch(
+        './uptime-status.json?t=' + Date.now()
+      );
+
+      if (!response.ok) {
+        throw new Error('Uptime data is not available');
+      }
+
+      const data = await response.json();
+
+      overview.textContent =
+        data.message || 'Uptime monitoring status';
+
+      container.replaceChildren();
+      certificateContainer.replaceChildren();
+
+      if (!data.websites || data.websites.length === 0) {
+        container.textContent = 'No uptime history recorded yet.';
+      } else {
+        data.websites.forEach(website => {
+          const card = document.createElement('article');
+          card.className = 'check';
+
+          const info = document.createElement('div');
+
+          const name = document.createElement('strong');
+          name.textContent = website.name;
+
+          const detail = document.createElement('small');
+
+          const uptime = website.uptimePercentage === null ||
+                         website.uptimePercentage === undefined
+            ? 'Collecting 7-day data'
+            : `7-day uptime: ${website.uptimePercentage}%`;
+
+          const responseTime =
+            website.averageResponseTimeMs === null ||
+            website.averageResponseTimeMs === undefined
+              ? 'N/A'
+              : `${website.averageResponseTimeMs} ms`;
+
+          detail.textContent =
+            `${uptime} | Avg response: ${responseTime} | Checks: ${website.checks}`;
+
+          const link = document.createElement('small');
+          link.textContent = website.url;
+
+          info.append(name, detail, link);
+
+          const lastFailure = document.createElement('small');
+
+          if (website.lastFailure) {
+            const failureDate = website.lastFailure.checkedAt
+              ? new Date(website.lastFailure.checkedAt).toLocaleString()
+              : 'Date unavailable';
+
+            const failureStatus = website.lastFailure.statusCode
+              ? `HTTP ${website.lastFailure.statusCode}`
+              : '';
+
+            lastFailure.textContent =
+              `Last failure: ${failureDate} ${failureStatus} ` +
+              `${website.lastFailure.error || ''}`;
+          } else {
+            lastFailure.textContent = 'Last failure: None recorded';
+          }
+
+          info.append(lastFailure);
+
+          const badge = document.createElement('span');
+          badge.className = 'pill ' + (website.latestStatus || 'unknown');
+          badge.textContent =
+            (website.latestStatus || 'unknown').toUpperCase();
+
+          card.append(info, badge);
+          container.append(card);
+        });
+      }
+
+      if (!data.certificates || data.certificates.length === 0) {
+        certificateContainer.textContent =
+          'No SSL certificate information available yet.';
+      } else {
+        data.certificates.forEach(cert => {
+          const card = document.createElement('article');
+          card.className = 'check';
+
+          const info = document.createElement('div');
+
+          const hostname = document.createElement('strong');
+          hostname.textContent = cert.hostname;
+
+          const detail = document.createElement('small');
+
+          if (cert.error) {
+            detail.textContent = 'Certificate check error: ' + cert.error;
+          } else {
+            detail.textContent =
+              `Days remaining: ${cert.daysRemaining}`;
+          }
+
+          info.append(hostname, detail);
+
+          const badge = document.createElement('span');
+
+          const warning = cert.warning ||
+            cert.error ||
+            (cert.daysRemaining !== null &&
+             cert.daysRemaining !== undefined &&
+             cert.daysRemaining < 21);
+
+          badge.className =
+            'pill ' + (warning ? 'warning' : 'operational');
+
+          badge.textContent =
+            cert.error ? 'ERROR' : warning ? 'EXPIRING SOON' : 'VALID';
+
+          card.append(info, badge);
+          certificateContainer.append(card);
+        });
+      }
+
+    } catch (error) {
+      overview.textContent = error.message;
+      container.textContent = 'Uptime data could not be loaded.';
+      certificateContainer.textContent =
+        'Certificate data could not be loaded.';
+    }
+  }
+
   loadStatus();
+  loadUptimeStatus();
 </script>
+
 </body>
 </html>

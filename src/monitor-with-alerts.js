@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { runMonitor } from './check.js';
 import { evaluateAlerts } from './alerts.js';
 import { processAlertActions } from './github-alerts.js';
+import { saveHistory } from './history.js';
 
 const ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -12,6 +13,7 @@ const ROOT = path.resolve(
 );
 
 const STATE_FILE = path.join(ROOT, 'state', 'monitor-state.json');
+const HISTORY_FILE = path.join(ROOT, 'state', 'uptime-history.json');
 
 async function saveState(state) {
   const temporaryFile = `${STATE_FILE}.tmp`;
@@ -73,6 +75,8 @@ async function main() {
   }
 
   const report = await runMonitor();
+
+  await saveHistory(report, HISTORY_FILE);
 
   const { nextState, actions } = evaluateAlerts(
     report.results,

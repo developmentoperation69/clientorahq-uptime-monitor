@@ -26,9 +26,11 @@ urls:
 
   - name: Pizza Shop Demo
     url: https://nfc-night-food-club.vercel.app/
+    personalised: false
 
   - name: BBQ Demo
     url: https://al-arif-foods-demo.vercel.app/
+    personalised: false
 
   - name: Salon Demo
     url: https://clientorahq-demos.vercel.app/hair-beauty-salons/
