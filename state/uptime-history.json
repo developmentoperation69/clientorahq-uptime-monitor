@@ -6875,5 +6875,304 @@
         "error": null
       }
     ]
+  },
+  {
+    "checkedAt": "2026-12-22T06:55:20.506Z",
+    "results": [
+      {
+        "name": "ClientoraHQ Main Website",
+        "url": "https://clientorahq.com",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 144,
+        "error": null
+      },
+      {
+        "name": "ClientoraHQ Platform",
+        "url": "https://platform.clientorahq.com",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 1727,
+        "error": null
+      },
+      {
+        "name": "ClientoraHQ One",
+        "url": "https://one.clientorahq.com",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 329,
+        "error": null
+      },
+      {
+        "name": "ClientoraHQ Tools",
+        "url": "https://tools.clientorahq.com",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 99,
+        "error": null
+      },
+      {
+        "name": "ClientoraHQ Portfolio",
+        "url": "https://clientorahq-portfolio.vercel.app",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 104,
+        "error": null
+      },
+      {
+        "name": "Restaurants Demo",
+        "url": "https://clientorahq-demos.vercel.app/restaurants/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 60,
+        "error": null
+      },
+      {
+        "name": "Fast Food Demo",
+        "url": "https://clientorahq-demos.vercel.app/fast-food/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 101,
+        "error": null
+      },
+      {
+        "name": "Cafes and Bakeries Demo",
+        "url": "https://clientorahq-demos.vercel.app/cafes-bakeries/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 31,
+        "error": null
+      },
+      {
+        "name": "Pizza Shop Demo",
+        "url": "https://nfc-night-food-club.vercel.app/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 209,
+        "error": null
+      },
+      {
+        "name": "BBQ Demo",
+        "url": "https://al-arif-foods-demo.vercel.app/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 155,
+        "error": null
+      },
+      {
+        "name": "Salon Demo",
+        "url": "https://clientorahq-demos.vercel.app/hair-beauty-salons/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 15,
+        "error": null
+      },
+      {
+        "name": "Dentist Demo",
+        "url": "https://clientorahq-demos.vercel.app/dentists-clinics/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 14,
+        "error": null
+      },
+      {
+        "name": "Clinics Demo",
+        "url": "https://clientorahq-demos.vercel.app/medical-clinics/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 106,
+        "error": null
+      },
+      {
+        "name": "Pharmacy Demo",
+        "url": "https://clientorahq-demos.vercel.app/pharmacy-optician/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 12,
+        "error": null
+      },
+      {
+        "name": "Gym Demo",
+        "url": "https://star-anonymus.github.io/chq-niche-sites/ahsan-ali/gyms-fitness/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 100,
+        "error": null
+      },
+      {
+        "name": "Clothing Demo",
+        "url": "https://clientorahq-demos.vercel.app/clothing-tailors/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 25,
+        "error": null
+      },
+      {
+        "name": "Electronics Demo",
+        "url": "https://clientorahq-demos.vercel.app/electronics-mobile/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 11,
+        "error": null
+      },
+      {
+        "name": "Grocery Demo",
+        "url": "https://clientorahq-demos.vercel.app/grocery-supermarket/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 13,
+        "error": null
+      },
+      {
+        "name": "Jewellery and Gifts Demo",
+        "url": "https://clientorahq-demos.vercel.app/retail-shops/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 15,
+        "error": null
+      },
+      {
+        "name": "Furniture Demo",
+        "url": "https://clientorahq-demos.vercel.app/furniture-home/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 12,
+        "error": null
+      },
+      {
+        "name": "Real Estate Demo",
+        "url": "https://clientorahq-demos.vercel.app/real-estate/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 13,
+        "error": null
+      },
+      {
+        "name": "Car Repair Demo",
+        "url": "https://clientorahq-demos.vercel.app/car-repair/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 10,
+        "error": null
+      },
+      {
+        "name": "Car Dealers Demo",
+        "url": "https://clientorahq-demos.vercel.app/car-dealers-parts/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 13,
+        "error": null
+      },
+      {
+        "name": "Schools Demo",
+        "url": "https://clientorahq-demos.vercel.app/schools-academies/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 11,
+        "error": null
+      },
+      {
+        "name": "Hotels and Travel Demo",
+        "url": "https://clientorahq-demos.vercel.app/hotels-venues-travel/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 10,
+        "error": null
+      },
+      {
+        "name": "Local Services Demo",
+        "url": "https://clientorahq-demos.vercel.app/local-services/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 10,
+        "error": null
+      },
+      {
+        "name": "Photography Demo",
+        "url": "https://star-anonymus.github.io/chq-niche-sites/ahsan-ali/photographers/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 80,
+        "error": null
+      },
+      {
+        "name": "Laundry Demo",
+        "url": "https://star-anonymus.github.io/chq-niche-sites/ahsan-ali/laundry-dry-cleaning/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 66,
+        "error": null
+      },
+      {
+        "name": "Uptime Alert Test Website",
+        "url": "https://developmentoperation69.github.io/uptime-alert-test/",
+        "success": true,
+        "statusCode": 200,
+        "responseTimeMs": 66,
+        "error": null
+      }
+    ],
+    "certificates": [
+      {
+        "hostname": "clientorahq.com",
+        "daysRemaining": 74,
+        "warning": false,
+        "error": null
+      },
+      {
+        "hostname": "platform.clientorahq.com",
+        "daysRemaining": 78,
+        "warning": false,
+        "error": null
+      },
+      {
+        "hostname": "one.clientorahq.com",
+        "daysRemaining": 32,
+        "warning": false,
+        "error": null
+      },
+      {
+        "hostname": "tools.clientorahq.com",
+        "daysRemaining": 87,
+        "warning": false,
+        "error": null
+      },
+      {
+        "hostname": "clientorahq-portfolio.vercel.app",
+        "daysRemaining": 39,
+        "warning": false,
+        "error": null
+      },
+      {
+        "hostname": "clientorahq-demos.vercel.app",
+        "daysRemaining": 39,
+        "warning": false,
+        "error": null
+      },
+      {
+        "hostname": "nfc-night-food-club.vercel.app",
+        "daysRemaining": 39,
+        "warning": false,
+        "error": null
+      },
+      {
+        "hostname": "al-arif-foods-demo.vercel.app",
+        "daysRemaining": 39,
+        "warning": false,
+        "error": null
+      },
+      {
+        "hostname": "star-anonymus.github.io",
+        "daysRemaining": 67,
+        "warning": false,
+        "error": null
+      },
+      {
+        "hostname": "developmentoperation69.github.io",
+        "daysRemaining": 67,
+        "warning": false,
+        "error": null
+      }
+    ]
   }
 ]
