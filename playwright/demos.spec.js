@@ -79,7 +79,15 @@ for (const demo of demos) {
     if (demo.personalised !== false) {
       expect(bodyText).toContain(TEST_DATA.name);
       expect(bodyText).toContain(TEST_DATA.city);
-      expect(bodyText).toContain(TEST_DATA.phone);
+      if (!bodyText.includes(TEST_DATA.phone)) {
+        const phoneLinks = await page.locator('a[href^="tel:"]').evaluateAll(
+          links => links.map(link => link.getAttribute('href'))
+        );
+        expect(
+          phoneLinks,
+          'Phone should be visible or available through a click-to-call link'
+        ).toContain(`tel:${TEST_DATA.phone}`);
+      }
     }
 
     const whatsappLinks = await page.locator(

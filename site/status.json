@@ -1,36 +1,126 @@
 {
-  "generatedAt": "2026-12-12T15:26:41.406Z",
+  "generatedAt": "2026-12-30T14:39:50.583Z",
   "overallStatus": "operational",
-  "total": 5,
-  "passed": 5,
+  "total": 23,
+  "passed": 23,
   "failed": 0,
   "skipped": 0,
-  "duration": 9478.218,
+  "duration": 30792.138,
   "tests": [
     {
-      "name": "Restaurants Demo loads successfully",
+      "name": "Restaurants Demo browser verification",
       "status": "passed",
-      "url": "https://clientorahq-demos.vercel.app/restaurants/"
+      "url": "https://clientorahq-demos.vercel.app/restaurants/?name=Test+Monitor&city=Lahore&phone=03001234567"
     },
     {
-      "name": "Fast Food Demo loads successfully",
+      "name": "Fast Food Demo browser verification",
       "status": "passed",
-      "url": "https://clientorahq-demos.vercel.app/fast-food/"
+      "url": "https://clientorahq-demos.vercel.app/fast-food/?name=Test+Monitor&city=Lahore&phone=03001234567"
     },
     {
-      "name": "Cafes and Bakeries Demo loads successfully",
+      "name": "Cafes and Bakeries Demo browser verification",
       "status": "passed",
-      "url": "https://clientorahq-demos.vercel.app/cafes-bakeries/"
+      "url": "https://clientorahq-demos.vercel.app/cafes-bakeries/?name=Test+Monitor&city=Lahore&phone=03001234567"
     },
     {
-      "name": "Pizza Shop Demo loads successfully",
+      "name": "Pizza Shop Demo browser verification",
       "status": "passed",
       "url": "https://nfc-night-food-club.vercel.app/"
     },
     {
-      "name": "BBQ Demo loads successfully",
+      "name": "BBQ Demo browser verification",
       "status": "passed",
       "url": "https://al-arif-foods-demo.vercel.app/"
+    },
+    {
+      "name": "Salon Demo browser verification",
+      "status": "passed",
+      "url": "https://clientorahq-demos.vercel.app/hair-beauty-salons/?name=Test+Monitor&city=Lahore&phone=03001234567"
+    },
+    {
+      "name": "Dentist Demo browser verification",
+      "status": "passed",
+      "url": "https://clientorahq-demos.vercel.app/dentists-clinics/?name=Test+Monitor&city=Lahore&phone=03001234567"
+    },
+    {
+      "name": "Clinics Demo browser verification",
+      "status": "passed",
+      "url": "https://clientorahq-demos.vercel.app/medical-clinics/?name=Test+Monitor&city=Lahore&phone=03001234567"
+    },
+    {
+      "name": "Pharmacy Demo browser verification",
+      "status": "passed",
+      "url": "https://clientorahq-demos.vercel.app/pharmacy-optician/?name=Test+Monitor&city=Lahore&phone=03001234567"
+    },
+    {
+      "name": "Gym Demo browser verification",
+      "status": "passed",
+      "url": "https://star-anonymus.github.io/chq-niche-sites/ahsan-ali/gyms-fitness/?name=Test+Monitor&city=Lahore&phone=03001234567"
+    },
+    {
+      "name": "Clothing Demo browser verification",
+      "status": "passed",
+      "url": "https://clientorahq-demos.vercel.app/clothing-tailors/?name=Test+Monitor&city=Lahore&phone=03001234567"
+    },
+    {
+      "name": "Electronics Demo browser verification",
+      "status": "passed",
+      "url": "https://clientorahq-demos.vercel.app/electronics-mobile/?name=Test+Monitor&city=Lahore&phone=03001234567"
+    },
+    {
+      "name": "Grocery Demo browser verification",
+      "status": "passed",
+      "url": "https://clientorahq-demos.vercel.app/grocery-supermarket/?name=Test+Monitor&city=Lahore&phone=03001234567"
+    },
+    {
+      "name": "Jewellery and Gifts Demo browser verification",
+      "status": "passed",
+      "url": "https://clientorahq-demos.vercel.app/retail-shops/?name=Test+Monitor&city=Lahore&phone=03001234567"
+    },
+    {
+      "name": "Furniture Demo browser verification",
+      "status": "passed",
+      "url": "https://clientorahq-demos.vercel.app/furniture-home/?name=Test+Monitor&city=Lahore&phone=03001234567"
+    },
+    {
+      "name": "Real Estate Demo browser verification",
+      "status": "passed",
+      "url": "https://clientorahq-demos.vercel.app/real-estate/?name=Test+Monitor&city=Lahore&phone=03001234567"
+    },
+    {
+      "name": "Car Repair Demo browser verification",
+      "status": "passed",
+      "url": "https://clientorahq-demos.vercel.app/car-repair/?name=Test+Monitor&city=Lahore&phone=03001234567"
+    },
+    {
+      "name": "Car Dealers Demo browser verification",
+      "status": "passed",
+      "url": "https://clientorahq-demos.vercel.app/car-dealers-parts/?name=Test+Monitor&city=Lahore&phone=03001234567"
+    },
+    {
+      "name": "Schools Demo browser verification",
+      "status": "passed",
+      "url": "https://clientorahq-demos.vercel.app/schools-academies/?name=Test+Monitor&city=Lahore&phone=03001234567"
+    },
+    {
+      "name": "Hotels and Travel Demo browser verification",
+      "status": "passed",
+      "url": "https://clientorahq-demos.vercel.app/hotels-venues-travel/?name=Test+Monitor&city=Lahore&phone=03001234567"
+    },
+    {
+      "name": "Local Services Demo browser verification",
+      "status": "passed",
+      "url": "https://clientorahq-demos.vercel.app/local-services/?name=Test+Monitor&city=Lahore&phone=03001234567"
+    },
+    {
+      "name": "Photography Demo browser verification",
+      "status": "passed",
+      "url": "https://star-anonymus.github.io/chq-niche-sites/ahsan-ali/photographers/?name=Test+Monitor&city=Lahore&phone=03001234567"
+    },
+    {
+      "name": "Laundry Demo browser verification",
+      "status": "passed",
+      "url": "https://star-anonymus.github.io/chq-niche-sites/ahsan-ali/laundry-dry-cleaning/?name=Test+Monitor&city=Lahore&phone=03001234567"
     }
   ]
 }
